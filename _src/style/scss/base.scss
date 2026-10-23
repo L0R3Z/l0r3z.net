@@ -4,19 +4,25 @@
 /* FONTS */
 /* ----- */
 
-@mixin font-face($name, $path) {
+@mixin font-face($name, $file, $display, $ttf-fallback: true) {
     @font-face {
         font-family: $name;
-        src: url("#{$path}");
+        @if $ttf-fallback {
+            src: url("/_src/font/#{$file}.woff2") format("woff2"),
+                 url("/_src/font/#{$file}.ttf") format("truetype");
+        } @else {
+            src: url("/_src/font/#{$file}.woff2") format("woff2");
+        }
+        font-display: $display;
     }
 }
 
-@include font-face("basiic", "/_src/font/basiic.ttf");
-@include font-face("daydream", "/_src/font/Daydream.ttf");
-@include font-face("kiwisoda", "/_src/font/KiwiSoda.ttf");
-@include font-face("minecraftia", "/_src/font/Minecraftia-Regular.ttf");
-@include font-face("simple", "/_src/font/Simple.ttf");
-@include font-face("yomogi", "/_src/font/Yomogi.ttf");
+@include font-face("basiic", "basiic", block);
+@include font-face("daydream", "Daydream", block);
+@include font-face("kiwisoda", "KiwiSoda", block);
+@include font-face("minecraftia", "Minecraftia-Regular", block);
+@include font-face("simple", "Simple", block);
+@include font-face("yomogi", "Yomogi-latin", swap, false);
 
 /* ------- */
 /* GENERAL */

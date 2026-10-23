@@ -3,27 +3,33 @@
 /* ----- */
 @font-face {
   font-family: "basiic";
-  src: url("/_src/font/basiic.ttf");
+  src: url("/_src/font/basiic.woff2") format("woff2"), url("/_src/font/basiic.ttf") format("truetype");
+  font-display: block;
 }
 @font-face {
   font-family: "daydream";
-  src: url("/_src/font/Daydream.ttf");
+  src: url("/_src/font/Daydream.woff2") format("woff2"), url("/_src/font/Daydream.ttf") format("truetype");
+  font-display: block;
 }
 @font-face {
   font-family: "kiwisoda";
-  src: url("/_src/font/KiwiSoda.ttf");
+  src: url("/_src/font/KiwiSoda.woff2") format("woff2"), url("/_src/font/KiwiSoda.ttf") format("truetype");
+  font-display: block;
 }
 @font-face {
   font-family: "minecraftia";
-  src: url("/_src/font/Minecraftia-Regular.ttf");
+  src: url("/_src/font/Minecraftia-Regular.woff2") format("woff2"), url("/_src/font/Minecraftia-Regular.ttf") format("truetype");
+  font-display: block;
 }
 @font-face {
   font-family: "simple";
-  src: url("/_src/font/Simple.ttf");
+  src: url("/_src/font/Simple.woff2") format("woff2"), url("/_src/font/Simple.ttf") format("truetype");
+  font-display: block;
 }
 @font-face {
   font-family: "yomogi";
-  src: url("/_src/font/Yomogi.ttf");
+  src: url("/_src/font/Yomogi-latin.woff2") format("woff2");
+  font-display: swap;
 }
 /* ------- */
 /* GENERAL */
