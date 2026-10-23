@@ -1,7 +1,14 @@
 @import "../var";
+@import "../home/themes";
 
 // Links page: uses homepage theme tokens for sky/night support.
 // See _src/style/scss/home/_themes.scss for the theme system.
+
+@mixin gradient-text($gradient) {
+    background: $gradient;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 
 html {
     overflow-x: hidden;
@@ -26,9 +33,7 @@ a {
 h1 {
     font-family: var(--theme--font--title);
     font-size: 2em;
-    background: var(--theme--color--title--gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    @include gradient-text(var(--theme--color--title--gradient));
     margin-bottom: 0.5em;
     text-align: center;
 }
@@ -36,9 +41,7 @@ h1 {
 h2 {
     font-family: var(--theme--font--title);
     font-size: 1.2em;
-    background: var(--theme--color--title--gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    @include gradient-text(var(--theme--color--title--gradient));
     margin-bottom: 0.5em;
 }
 
@@ -81,15 +84,12 @@ h2 {
 
     li {
         margin-bottom: 0.5em;
-        line-height: 1.6;
     }
 
     h3 {
         font-family: var(--theme--font--title);
         font-size: 1em;
-        background: var(--theme--color--title--gradient--highlighted);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        @include gradient-text(var(--theme--color--title--gradient--highlighted));
         margin-top: 1em;
         margin-bottom: 0.5em;
     }
