@@ -19,6 +19,16 @@ module.exports = [
         },
     },
     {
+        files: ["tools/**/*.mjs"],
+        languageOptions: {
+            sourceType: "module",
+            ecmaVersion: 2021,
+            globals: {
+                ...globals.node,
+            },
+        },
+    },
+    {
         ignores: ["old_version/**", "node_modules/**", "_src/style/**"],
     },
 ];
