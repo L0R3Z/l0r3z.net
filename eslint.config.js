@@ -22,7 +22,7 @@ module.exports = [
         files: ["tools/**/*.mjs"],
         languageOptions: {
             sourceType: "module",
-            ecmaVersion: 2021,
+            ecmaVersion: 2022,
             globals: {
                 ...globals.node,
             },
