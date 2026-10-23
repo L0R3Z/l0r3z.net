@@ -4,8 +4,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { subsetFont } from 'subset-font';
-import hb from 'harfbuzzjs';
+import subsetFont from 'subset-font';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -35,31 +34,21 @@ const fonts = [
     { name: 'Simple', file: 'Simple.ttf', output: 'Simple.woff2', subset: null }
 ];
 
-async function getAllCodepoints(fontBuffer) {
-    // Get all codepoints supported by the font using harfbuzzjs
-    const hbBlob = hb.createBlob(fontBuffer);
-    const hbFace = hb.createFace(hbBlob, 0);
-    const codepoints = new Set();
+function getAllCodepoints() {
+    // For small decorative fonts, include a wide range to preserve all glyphs.
+    // This is safe because subset-font only keeps glyphs the font actually has.
+    const codepoints = [];
 
-    // Collect all codepoints from the font's character map
-    const cmapData = fontBuffer;
-    // Simple approach: just use all printable ASCII + extended Latin ranges
-    // since harfbuzzjs doesn't directly expose cmap iteration
-    // For small fonts, we'll just include common ranges
-    for (let i = 0x20; i <= 0x7E; i++) codepoints.add(i);
-    for (let i = 0xA0; i <= 0xFF; i++) codepoints.add(i);
-    for (let i = 0x100; i <= 0x17F; i++) codepoints.add(i);
-    for (let i = 0x2010; i <= 0x2027; i++) codepoints.add(i);
-    codepoints.add(0x2030);
-    codepoints.add(0x2039);
-    codepoints.add(0x203A);
-    codepoints.add(0x20AC);
-    codepoints.add(0x2122);
+    // Basic Latin + Latin-1 Supplement + Latin Extended A/B
+    for (let i = 0x20; i <= 0x24F; i++) codepoints.push(i);
+    // Common punctuation and symbols
+    for (let i = 0x2000; i <= 0x206F; i++) codepoints.push(i);
+    // Currency, letterlike, arrows, math
+    for (let i = 0x20A0; i <= 0x27FF; i++) codepoints.push(i);
+    // Box drawing (for pixel fonts)
+    for (let i = 0x2500; i <= 0x257F; i++) codepoints.push(i);
 
-    hbFace.destroy();
-    hbBlob.destroy();
-
-    return String.fromCharCode(...Array.from(codepoints));
+    return String.fromCharCode(...codepoints);
 }
 
 console.log('🔤 Font optimizer\n');
@@ -80,8 +69,8 @@ for (const font of fonts) {
             // Use provided subset (Yomogi Latin only)
             subsetText = font.subset;
         } else {
-            // Keep all supported codepoints (use same Latin ranges as safe default)
-            subsetText = await getAllCodepoints(inputBuffer);
+            // Keep all supported codepoints (subset-font only keeps glyphs the font has)
+            subsetText = getAllCodepoints();
         }
 
         const outputBuffer = await subsetFont(inputBuffer, subsetText, {
