@@ -24,7 +24,9 @@ const latinChars =
     // U+2010-2027: dashes, quotes, bullet, ellipsis
     String.fromCharCode(...Array.from({length: 0x2027 - 0x2010 + 1}, (_, i) => 0x2010 + i)) +
     // U+2030, U+2039-203A, U+20AC, U+2122: per mille, guillemets, euro, trademark
-    '‰‹›€™';
+    '‰‹›€™' +
+    // cute symbols for journal entries: stars, hearts, music note
+    '★☆♡♥♪';
 
 const fonts = [
     { name: 'Yomogi', file: 'Yomogi.ttf', output: 'Yomogi-latin.woff2', subset: latinChars },
