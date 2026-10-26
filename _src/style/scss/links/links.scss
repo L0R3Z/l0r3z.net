@@ -1,48 +1,45 @@
-@import "../var";
-@import "../home/themes";
+// Links page: simple standalone style, no theme system.
+// Own palette declared here.
 
-// Links page: uses homepage theme tokens for sky/night support.
-// See _src/style/scss/home/_themes.scss for the theme system.
-
-@mixin gradient-text($gradient) {
-    background: $gradient;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
+$links-bg: #f5f5f5;
+$links-text: #333;
+$links-heading: #2c3e50;
+$links-accent: #3498db;
+$links-box-bg: #fff;
+$links-box-border: #ddd;
 
 html {
     overflow-x: hidden;
 }
 
 body {
-    background-image: var(--theme--bg--image);
+    background-color: $links-bg;
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-family: var(--theme--font--text);
-    font-size: clamp(1rem, 3vw, 2.03rem);
+    font-family: sans-serif;
+    font-size: 16px;
+    color: $links-text;
     overflow-x: hidden;
     padding: 2em 1em;
-}
-
-p,
-a {
-    line-height: 1.4;
+    line-height: 1.6;
 }
 
 h1 {
-    font-family: var(--theme--font--title);
+    font-family: sans-serif;
     font-size: 2em;
-    @include gradient-text(var(--theme--color--title--gradient));
+    color: $links-heading;
     margin-bottom: 0.5em;
     text-align: center;
+    font-weight: bold;
 }
 
 h2 {
-    font-family: var(--theme--font--title);
-    font-size: 1.2em;
-    @include gradient-text(var(--theme--color--title--gradient));
+    font-family: sans-serif;
+    font-size: 1.4em;
+    color: $links-heading;
     margin-bottom: 0.5em;
+    font-weight: bold;
 }
 
 .links {
@@ -60,7 +57,9 @@ h2 {
 
 .links--section {
     .box {
-        padding: 1em 1.5em;
+        padding: 1.5em;
+        background: $links-box-bg;
+        border: 1px solid $links-box-border;
     }
 }
 
@@ -73,7 +72,6 @@ h2 {
 
     p {
         margin-bottom: 1em;
-        line-height: 1.6;
     }
 
     ul {
@@ -84,42 +82,54 @@ h2 {
 
     li {
         margin-bottom: 0.5em;
+        padding-left: 1.2em;
+        position: relative;
+
+        &::before {
+            content: "★";
+            position: absolute;
+            left: 0;
+            color: $links-accent;
+        }
     }
 
     h3 {
-        font-family: var(--theme--font--title);
-        font-size: 1em;
-        @include gradient-text(var(--theme--color--title--gradient--highlighted));
-        margin-top: 1em;
+        font-family: sans-serif;
+        font-size: 1.1em;
+        color: $links-heading;
+        margin-top: 1.5em;
         margin-bottom: 0.5em;
+        font-weight: bold;
     }
 
     strong {
-        color: var(--theme--color--text--highlighted);
+        color: $links-heading;
+        font-weight: bold;
     }
 
     small {
         font-size: 0.85em;
-        opacity: 0.8;
+        opacity: 0.7;
     }
 }
 
 .links--missing {
     font-style: italic;
-    opacity: 0.9;
+    opacity: 0.8;
     margin-top: 1em;
     padding-top: 1em;
-    border-top: 1px solid var(--theme--color--box--border);
+    border-top: 1px solid $links-box-border;
 }
 
 @media (max-width: 768px) {
     body {
-        font-size: clamp(0.9rem, 4vw, 1.8rem);
+        font-size: 14px;
+        padding: 1em 0.5em;
     }
 
     .links--section {
         .box {
-            padding: 0.8em 1em;
+            padding: 1em;
         }
     }
 }
