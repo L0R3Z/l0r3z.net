@@ -18,16 +18,16 @@ body {
     flex-direction: column;
     align-items: center;
     font-family: "simple", sans-serif;
-    font-size: 19px;
+    font-size: clamp(1rem, 3vw, 2.03rem); // same as homepage
     color: $links-text;
     overflow-x: hidden;
-    padding: 1em 0.75em;
+    padding: 2em 1em;
     line-height: 1.6;
 }
 
 h1 {
     font-family: "simple", sans-serif;
-    font-size: 2.2em;
+    font-size: 1.6em;
     color: $links-heading;
     align-self: center;
     margin-bottom: 0.25em;
@@ -52,25 +52,25 @@ a {
 
     &:hover {
         text-shadow:
-            0px 0px 1px $links-accent,
-            0px 0px 4px $links-accent;
+            0px 0px 1px rgba($links-accent, 0.4),
+            0px 0px 3px rgba($links-accent, 0.3);
     }
 }
 
 h2 {
     font-family: "simple", sans-serif;
-    font-size: 1.4em;
+    font-size: 1.2em;
     color: $links-heading;
     margin-bottom: 0.5em;
     font-weight: bold;
 }
 
 .links {
-    max-width: 50em;
+    max-width: 800px;
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 0.75em;
+    gap: 1.5em;
 }
 
 .links--back {
@@ -80,7 +80,7 @@ h2 {
 
 .links--section {
     .box {
-        padding: 0.75em 1em;
+        padding: 1.5em;
         background: $links-box-bg;
         border: 1px solid $links-box-border;
     }
@@ -91,10 +91,10 @@ h2 {
 }
 
 .links--section--content {
-    line-height: 1.5;
+    line-height: 1.6;
 
     p {
-        margin-bottom: 0.5em;
+        margin-bottom: 0.75em;
     }
 
     ul {
@@ -104,7 +104,7 @@ h2 {
     }
 
     li {
-        margin-bottom: 0.25em;
+        margin-bottom: 0.6em;
         padding-left: 1.2em;
         position: relative;
 
@@ -120,8 +120,8 @@ h2 {
         font-family: "simple", sans-serif;
         font-size: 1.1em;
         color: $links-heading;
-        margin-top: 1em;
-        margin-bottom: 0.25em;
+        margin-top: 1.25em;
+        margin-bottom: 0.5em;
         font-weight: bold;
     }
 
@@ -146,13 +146,12 @@ h2 {
 
 @media (max-width: 768px) {
     body {
-        font-size: 17px;
-        padding: 0.75em 0.5em;
+        padding: 1em 0.5em;
     }
 
     .links--section {
         .box {
-            padding: 0.6em 0.75em;
+            padding: 1em;
         }
     }
 }
