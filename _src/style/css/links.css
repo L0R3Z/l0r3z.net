@@ -47,7 +47,7 @@ h2 {
   font-family: "simple", sans-serif;
   font-size: 1.2em;
   color: #2c3e50;
-  margin-bottom: 0.5em;
+  margin: 0;
   font-weight: bold;
 }
 
@@ -65,13 +65,13 @@ h2 {
 }
 
 .links--section .box {
-  padding: 1.5em;
+  padding: 1em;
   background: #fff;
   border: 1px solid #ddd;
 }
 
 .links--section--title {
-  margin-bottom: 0.3em;
+  margin: 0;
 }
 
 .links--section--content {
@@ -83,10 +83,10 @@ h2 {
 .links--section--content ul {
   list-style: none;
   padding: 0;
-  margin: 0.2em 0;
+  margin: 0;
 }
 .links--section--content li {
-  margin-bottom: 0.15em;
+  margin: 0;
   padding-left: 1.2em;
   position: relative;
 }
@@ -100,8 +100,7 @@ h2 {
   font-family: "simple", sans-serif;
   font-size: 1.1em;
   color: #2c3e50;
-  margin-top: 0.6em;
-  margin-bottom: 0.2em;
+  margin: 0;
   font-weight: bold;
 }
 .links--section--content strong {
